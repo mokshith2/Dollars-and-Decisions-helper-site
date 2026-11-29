@@ -325,15 +325,16 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 @media (max-width: 620px) {
   .app-shell { padding: 0 17px; }
   .site-header { height: auto; min-height: 67px; padding: 10px 0; }
-  .brand { gap: 8px; font-size: 16px; }
-  .brand-mark { width: 30px; height: 30px; font-size: 18px; }
+  .brand { gap: 8px; font-size: 15px; white-space: nowrap; }
+  .brand-mark { width: 30px; height: 30px; font-size: 18px; flex-shrink: 0; }
   .header-right { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
   .header-actions { gap: 0; }
-  .header-actions .button { padding: 7px 9px; font-size: 12px; }
+  .header-actions .button { padding: 7px 9px; font-size: 12px; white-space: nowrap; }
   .main-content { padding: 30px 0 40px; }
   .theme-toggle { min-height: 34px; padding: 6px 10px; font-size: 0; }
   .theme-icon { font-size: 18px; }
   .game-hud { grid-template-columns: minmax(0, 1fr) auto auto; padding: 13px 14px; }
+  .hud-title { padding-right: 10px; }
   .hud-title h1 { font-size: 22px; }
   .hud-stat, .hud-bank { min-width: unset; padding: 0 10px; }
   .hud-stat strong, .hud-bank strong { font-size: 20px; }
@@ -369,7 +370,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
   .editor-panel { padding: 18px 14px; }
   .editor-toolbar { align-items: flex-start; flex-direction: column-reverse; padding-bottom: 10px; }
   .editor-actions { width: 100%; }
-  .editor-tabs { max-width: 100%; }
+  .editor-tabs { max-width: 100%; flex-wrap: wrap; }
   .editor-tab { padding: 9px 8px; font-size: 13px; }
   .card-list-toolbar { grid-template-columns: 1fr auto; }
   .card-list-toolbar label { grid-column: 1 / -1; }
