@@ -88,8 +88,12 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .button-primary:hover:not(:disabled) { filter: brightness(1.06); }
 .button-secondary { background: var(--accent-soft); border-color: var(--accent-line); color: var(--forest); }
 .button-secondary:hover:not(:disabled) { background: var(--paper-deep); }
+.button-secondary.button-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 0 12px rgba(226, 184, 102, .4); }
+.button-secondary.button-active:hover:not(:disabled) { background: var(--accent); filter: brightness(1.06); }
 .button-alert { background: var(--negative-soft); border-color: var(--negative); color: var(--negative); }
 .button-alert:hover:not(:disabled) { filter: brightness(1.1); }
+.button-alert.button-alert-active { background: var(--negative); border-color: var(--negative); color: #1d0c09; box-shadow: 0 0 12px rgba(240, 160, 147, .35); }
+.button-alert.button-alert-active:hover:not(:disabled) { filter: brightness(1.06); }
 .button-dark { background: var(--paper-deep); border-color: var(--line); color: var(--forest); }
 .button-dark:hover:not(:disabled) { border-color: var(--accent-line); }
 .button-quiet { color: var(--muted); background: transparent; border-color: transparent; }
@@ -187,9 +191,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .action-note { color: var(--muted); font-size: 12px; }
 .move-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
 .card-tools { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
-.card-tools > summary { padding: 11px 15px; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; list-style-position: inside; }
-.card-tools > summary span { margin-left: 7px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
-.card-tools[open] > summary { border-bottom: 1px solid var(--line); color: var(--forest); }
+.card-tools-header { display: flex; align-items: center; gap: 7px; padding: 11px 15px; border-bottom: 1px solid var(--line); color: var(--forest); font-size: 13px; font-weight: 600; }
+.card-tools-badge { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
 .card-tools-hint { margin: 12px 15px 0; color: var(--muted); font-size: 12px; }
 .card-tools .turn-actions { margin: 12px 15px 15px; }
 .card-tools .emergency-picker { margin: 0 15px 15px; }

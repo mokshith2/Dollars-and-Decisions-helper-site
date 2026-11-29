@@ -8,6 +8,7 @@ interface GameBoardProps {
   diceMaximum: number;
   emergencyCards: Card[];
   choosingEmergency: boolean;
+  drawnCardType: Card["type"] | null;
   cardCount: number;
   onSelectPlayer: (id: string) => void;
   onChangeDiceRoll: (value: string) => void;
@@ -21,10 +22,12 @@ interface GameBoardProps {
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-export function GameBoard({ players, currentPlayerId, diceRoll, diceMinimum, diceMaximum, emergencyCards, choosingEmergency, cardCount, onSelectPlayer, onChangeDiceRoll, onChangePosition, onMove, onNextPlayer, onDraw, onChooseEmergency, onCancelEmergency }: GameBoardProps) {
+export function GameBoard({ players, currentPlayerId, diceRoll, diceMinimum, diceMaximum, emergencyCards, choosingEmergency, drawnCardType, cardCount, onSelectPlayer, onChangeDiceRoll, onChangePosition, onMove, onNextPlayer, onDraw, onChooseEmergency, onCancelEmergency }: GameBoardProps) {
   const currentPlayer = players.find((player) => player.id === currentPlayerId) ?? players[0];
   const rollValue = Number(diceRoll);
   const canMove = diceRoll.trim() !== "" && Number.isInteger(rollValue) && rollValue >= diceMinimum && rollValue <= diceMaximum;
+  const isRegularActive = drawnCardType === "decision" || drawnCardType === "event";
+  const isEmergencyActive = choosingEmergency || drawnCardType === "emergency";
 
   return (
     <div className="game-layout">
@@ -59,18 +62,18 @@ export function GameBoard({ players, currentPlayerId, diceRoll, diceMinimum, dic
         </div>
         <p className="move-note">Every move is counted and logged, whether or not a card is drawn.</p>
 
-        <details className="card-tools">
-          <summary>Add a decision or event card <span>optional</span></summary>
+        <div className="card-tools">
+          <div className="card-tools-header"><span>Add a decision or event card</span> <span className="card-tools-badge">optional</span></div>
           <p className="card-tools-hint">Cards are extra to the move. Draw one here when the table wants it — {cardCount} decision and event cards in the deck.</p>
           <div className="turn-actions">
-            <button className="button button-secondary" type="button" onClick={() => onDraw(false)}>Draw a card</button>
-            <button className="button button-alert" type="button" onClick={() => onDraw(true)}>Emergency card</button>
+            <button className={isRegularActive ? "button button-secondary button-active" : "button button-secondary"} type="button" aria-pressed={isRegularActive} onClick={() => onDraw(false)}>Draw a card</button>
+            <button className={isEmergencyActive ? "button button-alert button-alert-active" : "button button-alert"} type="button" aria-pressed={isEmergencyActive} onClick={() => onDraw(true)}>Emergency card</button>
           </div>
           {choosingEmergency && <div className="emergency-picker" aria-labelledby="emergency-picker-heading">
             <div className="emergency-picker-heading"><div><span className="eyebrow">Choose an emergency</span><h3 id="emergency-picker-heading">Select a card from the deck</h3></div><button className="button button-quiet" type="button" onClick={onCancelEmergency}>Cancel</button></div>
             <ul className="emergency-picker-list">{emergencyCards.map((card) => <li key={card.id}><button className="emergency-choice" type="button" onClick={() => onChooseEmergency(card)}><span><strong>{card.title}</strong><small>{card.situation}</small></span><span className={card.moneyEffect < 0 ? "negative" : "positive"}>{currency.format(card.moneyEffect)}</span></button></li>)}</ul>
           </div>}
-        </details>
+        </div>
 
         {currentPlayer && <div className="active-balance"><span>In play for <strong>{currentPlayer.name}</strong> · {currentPlayer.moves} {currentPlayer.moves === 1 ? "move" : "moves"}</span><strong className="balance-large">{currency.format(currentPlayer.balance)}</strong></div>}
       </section>
