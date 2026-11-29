@@ -2,7 +2,6 @@ import categoryFile from "../../docs/deck/categories.json";
 import decisions from "../../docs/deck/decisions.json";
 import events from "../../docs/deck/events.json";
 import emergencies from "../../docs/deck/emergencies.json";
-import ageCards from "../../docs/deck/age-cards.json";
 
 export interface Card {
   id: string;
@@ -12,19 +11,7 @@ export interface Card {
   situation: string;
   effect: string;
   moneyEffect: number;
-  kind?: "regular" | "boost" | "gig";
-  minAge?: number;
-  maxAge?: number;
   weight?: number;
-  ageChange?: number;
-}
-
-export const ADULT_AGE = 15;
-
-export function cardFitsAge(card: Card, age: number): boolean {
-  const kind = card.kind ?? "regular";
-  if (age < ADULT_AGE && kind === "regular") return false;
-  return age >= (card.minAge ?? 0) && age <= (card.maxAge ?? Infinity);
 }
 
 export function pickWeighted(cards: Card[]): Card {
@@ -44,7 +31,7 @@ export interface DeckData {
   emergencies: Card[];
 }
 
-export type DrawMode = "mapped" | "random";
+export type DrawMode = "weighted" | "random";
 export type EmergencyDrawMode = "random" | "choose";
 export type RegularDeckChoice = "all" | "decisions" | "events";
 
@@ -70,7 +57,7 @@ export const defaultGameSettings: GameSettings = {
   startingPlayer: null,
   diceMinimum: 1,
   diceMaximum: 6,
-  drawMode: "random",
+  drawMode: "weighted",
   emergencyDrawMode: "random",
   regularDeck: "all",
   autoAdvance: true,
@@ -81,6 +68,7 @@ export interface Player {
   name: string;
   balance: number;
   position: number;
+  moves: number;
 }
 
 export interface LogEntry {
@@ -91,11 +79,15 @@ export interface LogEntry {
   moneyChange: number;
   emergency: boolean;
   note?: string;
+  /** Dice result when this entry records a move instead of a card. */
+  move?: number;
+  /** Board space reached by the move. */
+  positionAfter?: number;
 }
 
 export const defaultDeck: DeckData = {
   categories: categoryFile.categories,
   decisions: decisions as Card[],
-  events: [...(events as Card[]), ...(ageCards as Card[])],
+  events: events as Card[],
   emergencies: emergencies as Card[],
 };

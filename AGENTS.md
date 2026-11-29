@@ -6,7 +6,7 @@ This repo is the table companion for the physical "Dollars & Decisions" board ga
 
 - The app is a helper for the physical game: it tracks players, balances, positions, dice entry, card draws and the decision log. It does not implement the full board rules, which are not finalized.
 - Do not add online multiplayer, live sync, in-app dice or direct CPX hardware links (see `docs/PLAN.md`).
-- The regular card mapping (`position + roll`) is a placeholder; change it only when the physical rules are decided.
+- Dice only move a player along the track. Every move is counted and logged even without a card; decision/event cards are optional extras with no age gating.
 
 ## Physical design constraints (Activity A5)
 

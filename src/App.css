@@ -166,6 +166,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px
 .turn-fields { display: grid; grid-template-columns: minmax(145px, 1.2fr) minmax(105px, .75fr) minmax(105px, .75fr); gap: 14px; }
 .turn-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
 .action-note { color: var(--muted); font-size: 12px; }
+.move-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+.card-tools { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
+.card-tools > summary { padding: 11px 15px; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600; list-style-position: inside; }
+.card-tools > summary span { margin-left: 7px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
+.card-tools[open] > summary { border-bottom: 1px solid var(--line); color: var(--forest); }
+.card-tools-hint { margin: 12px 15px 0; color: var(--muted); font-size: 12px; }
+.card-tools .turn-actions { margin: 12px 15px 15px; }
+.card-tools .emergency-picker { margin: 0 15px 15px; }
+.marker-move { background: var(--line); border: 1px solid var(--muted); }
+.log-entry-move .log-entry-title > strong, .log-entry-move .log-kind { color: var(--muted); }
+.log-move-detail { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.log-move-note { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .emergency-picker { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); }
 .emergency-picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .emergency-picker-heading .eyebrow { margin-bottom: 2px; }
